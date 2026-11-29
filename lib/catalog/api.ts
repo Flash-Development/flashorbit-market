@@ -38,9 +38,14 @@ export function catalogError(error: unknown) {
 }
 
 export async function parseCatalogBody(request: Request) {
+  let body: unknown;
   try {
-    return await request.json();
+    body = await request.json();
   } catch {
     throw new CatalogInputError("Invalid JSON request body.");
   }
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
+    throw new CatalogInputError("Request body must be a JSON object.");
+  }
+  return body as Record<string, unknown>;
 }

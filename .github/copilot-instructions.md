@@ -98,8 +98,16 @@ A task is not complete merely because code was written. It is complete when:
 - The final response lists changed files and validation outcomes.
 
 ## Current phase boundary
-The public marketing page, authentication foundation, catalog, and inventory are
-existing milestones. Phase 2B is workspace operations: teams, invitations, membership
-administration, workspace settings, audit history, and provider-free subscription
-entitlements and usage snapshots. Do not add billing, orders, payments, or financial
-operations until those phases are explicitly approved.
+Phase 2B workspace operations is complete. Phase 3 Commerce Core is approved for
+products, variants, inventory, and auditable stock movements. Keep this phase to one
+stock pool per workspace and product types PHYSICAL, DIGITAL, and SERVICE. Do not add
+orders, fulfillment, payment processing, accounting, billing, digital file delivery,
+or inventory locations/transfers until separately approved.
+Inventory health is based on on-hand quantity: zero is out of stock, positive stock
+at or below the reorder point is low stock, and greater stock is healthy. Movement
+history must remain workspace- and variant-scoped and use stable 50-entry cursor pages.
+Each product has one default variant; legacy products are backfilled. Only PHYSICAL
+products participate in inventory, and option/variant links must remain within the
+same workspace and product. Once product options are configured, active variants need
+complete, unique combinations; initial option setup assigns every active variant in one
+transaction. SKU and price are managed per variant.

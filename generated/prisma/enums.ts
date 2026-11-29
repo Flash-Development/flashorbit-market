@@ -64,6 +64,15 @@ export const CatalogStatus = {
 export type CatalogStatus = (typeof CatalogStatus)[keyof typeof CatalogStatus]
 
 
+export const ProductType = {
+  PHYSICAL: 'PHYSICAL',
+  DIGITAL: 'DIGITAL',
+  SERVICE: 'SERVICE'
+} as const
+
+export type ProductType = (typeof ProductType)[keyof typeof ProductType]
+
+
 export const InventoryMovementType = {
   INITIAL: 'INITIAL',
   INBOUND: 'INBOUND',

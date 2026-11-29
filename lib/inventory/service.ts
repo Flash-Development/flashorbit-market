@@ -7,6 +7,7 @@ import {
 } from "@/lib/inventory/errors";
 
 type InventoryClient = typeof prisma;
+export const INVENTORY_MOVEMENT_PAGE_SIZE = 50;
 
 async function requireInventoryAccess(
   userId: string,
@@ -34,7 +35,16 @@ export async function listInventory(
 ) {
   await requireInventoryAccess(userId, workspaceId, "inventory:read", client);
   return client.inventoryBalance.findMany({
-    where: { workspaceId },
+    where: {
+      workspaceId,
+      variant: {
+        is: {
+          product: {
+            is: { type: "PHYSICAL", status: { not: "ARCHIVED" } },
+          },
+        },
+      },
+    },
     include: {
       variant: {
         include: { product: true },
@@ -51,7 +61,11 @@ export async function listInventoryVariants(
 ) {
   await requireInventoryAccess(userId, workspaceId, "inventory:read", client);
   return client.productVariant.findMany({
-    where: { workspaceId, status: { not: "ARCHIVED" } },
+    where: {
+      workspaceId,
+      status: { not: "ARCHIVED" },
+      product: { is: { type: "PHYSICAL", status: { not: "ARCHIVED" } } },
+    },
     include: {
       product: true,
       inventoryBalance: true,
@@ -65,17 +79,55 @@ export async function listInventoryMovements(
   workspaceId: string,
   variantId: string,
   client: InventoryClient = prisma,
+  cursor?: string,
 ) {
   await requireInventoryAccess(userId, workspaceId, "inventory:read", client);
   const variant = await client.productVariant.findFirst({
-    where: { id: variantId, workspaceId, status: { not: "ARCHIVED" } },
+    where: {
+      id: variantId,
+      workspaceId,
+      status: { not: "ARCHIVED" },
+      product: { is: { type: "PHYSICAL", status: { not: "ARCHIVED" } } },
+    },
   });
   if (!variant) throw new InventoryInputError("Variant not found.");
-  return client.inventoryMovement.findMany({
-    where: { workspaceId, variantId },
-    orderBy: { createdAt: "desc" },
-    take: 100,
+  let cursorMovement: { id: string; createdAt: Date } | null = null;
+  if (cursor !== undefined) {
+    if (!cursor || cursor.length > 128) {
+      throw new InventoryInputError("Invalid movement cursor.");
+    }
+    cursorMovement = await client.inventoryMovement.findFirst({
+      where: { id: cursor, workspaceId, variantId },
+      select: { id: true, createdAt: true },
+    });
+    if (!cursorMovement) throw new InventoryInputError("Invalid movement cursor.");
+  }
+  const rows = await client.inventoryMovement.findMany({
+    where: {
+      workspaceId,
+      variantId,
+      ...(cursorMovement
+        ? {
+            OR: [
+              { createdAt: { lt: cursorMovement.createdAt } },
+              {
+                createdAt: cursorMovement.createdAt,
+                id: { lt: cursorMovement.id },
+              },
+            ],
+          }
+        : {}),
+    },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    take: INVENTORY_MOVEMENT_PAGE_SIZE + 1,
   });
+  const movements = rows.slice(0, INVENTORY_MOVEMENT_PAGE_SIZE);
+  return {
+    movements,
+    nextCursor: rows.length > INVENTORY_MOVEMENT_PAGE_SIZE
+      ? movements[movements.length - 1]?.id ?? null
+      : null,
+  };
 }
 
 export async function adjustInventory(
@@ -111,8 +163,20 @@ export async function adjustInventory(
       "SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
       `${workspaceId}:${variantId}`,
     );
+    await tx.$queryRaw`
+      SELECT product."id"
+      FROM "Product" AS product
+      INNER JOIN "ProductVariant" AS variant ON variant."productId" = product."id"
+      WHERE variant."id" = ${variantId} AND variant."workspaceId" = ${workspaceId}
+      FOR UPDATE OF product
+    `;
     const variant = await tx.productVariant.findFirst({
-      where: { id: variantId, workspaceId, status: { not: "ARCHIVED" } },
+      where: {
+        id: variantId,
+        workspaceId,
+        status: { not: "ARCHIVED" },
+        product: { is: { type: "PHYSICAL", status: { not: "ARCHIVED" } } },
+      },
     });
     if (!variant) throw new InventoryInputError("Variant not found.");
 

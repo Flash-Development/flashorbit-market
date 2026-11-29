@@ -63,6 +63,8 @@ export const ModelName = {
   Category: 'Category',
   Product: 'Product',
   ProductVariant: 'ProductVariant',
+  ProductOption: 'ProductOption',
+  ProductVariantOption: 'ProductVariantOption',
   InventoryBalance: 'InventoryBalance',
   InventoryMovement: 'InventoryMovement',
   UserAuth: 'UserAuth',
@@ -230,6 +232,7 @@ export const ProductScalarFieldEnum = {
   id: 'id',
   workspaceId: 'workspaceId',
   categoryId: 'categoryId',
+  type: 'type',
   name: 'name',
   slug: 'slug',
   description: 'description',
@@ -251,11 +254,39 @@ export const ProductVariantScalarFieldEnum = {
   sku: 'sku',
   price: 'price',
   status: 'status',
+  isDefault: 'isDefault',
+  optionSignature: 'optionSignature',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ProductVariantScalarFieldEnum = (typeof ProductVariantScalarFieldEnum)[keyof typeof ProductVariantScalarFieldEnum]
+
+
+export const ProductOptionScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  productId: 'productId',
+  name: 'name',
+  position: 'position',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductOptionScalarFieldEnum = (typeof ProductOptionScalarFieldEnum)[keyof typeof ProductOptionScalarFieldEnum]
+
+
+export const ProductVariantOptionScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  productId: 'productId',
+  variantId: 'variantId',
+  optionId: 'optionId',
+  value: 'value',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductVariantOptionScalarFieldEnum = (typeof ProductVariantOptionScalarFieldEnum)[keyof typeof ProductVariantOptionScalarFieldEnum]
 
 
 export const InventoryBalanceScalarFieldEnum = {

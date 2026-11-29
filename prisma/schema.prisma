@@ -49,6 +49,12 @@ enum CatalogStatus {
   ARCHIVED
 }
 
+enum ProductType {
+  PHYSICAL
+  DIGITAL
+  SERVICE
+}
+
 enum InventoryMovementType {
   INITIAL
   INBOUND
@@ -75,18 +81,18 @@ enum WorkspaceUsageMetric {
 }
 
 model User {
-  id              String             @id @default(cuid())
-  email           String             @unique
-  status          UserStatus         @default(ACTIVE)
-  createdAt       DateTime           @default(now())
-  updatedAt       DateTime           @updatedAt
+  id              String                @id @default(cuid())
+  email           String                @unique
+  status          UserStatus            @default(ACTIVE)
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
   profile         Profile?
   memberships     Membership[]
   identities      ExternalIdentity[]
   workspaceId     String?
-  activeWorkspace Workspace?         @relation("ActiveWorkspace", fields: [workspaceId], references: [id])
+  activeWorkspace Workspace?            @relation("ActiveWorkspace", fields: [workspaceId], references: [id])
   sentInvitations WorkspaceInvitation[] @relation("InvitationIssuer")
-  auditEvents     AuditLog[]         @relation("AuditActor")
+  auditEvents     AuditLog[]            @relation("AuditActor")
 
   @@index([workspaceId])
 }
@@ -103,27 +109,29 @@ model Profile {
 }
 
 model Workspace {
-  id          String          @id @default(cuid())
-  name        String
-  slug        String          @unique
-  country     String          @default("NG")
-  currency    String          @default("NGN")
-  timezone    String          @default("Africa/Lagos")
-  status      WorkspaceStatus @default(ACTIVE)
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
-  memberships Membership[]
-  stores      Store[]
-  activeUsers User[]          @relation("ActiveWorkspace")
-  categories  Category[]
-  products    Product[]
-  variants    ProductVariant[]
+  id                 String                 @id @default(cuid())
+  name               String
+  slug               String                 @unique
+  country            String                 @default("NG")
+  currency           String                 @default("NGN")
+  timezone           String                 @default("Africa/Lagos")
+  status             WorkspaceStatus        @default(ACTIVE)
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
+  memberships        Membership[]
+  stores             Store[]
+  activeUsers        User[]                 @relation("ActiveWorkspace")
+  categories         Category[]
+  products           Product[]
+  variants           ProductVariant[]
+  productOptions     ProductOption[]
+  variantOptions     ProductVariantOption[]
   inventoryBalances  InventoryBalance[]
   inventoryMovements InventoryMovement[]
-  invitations WorkspaceInvitation[]
-  auditLogs AuditLog[]
-  subscription WorkspaceSubscription?
-  usageSnapshots WorkspaceUsage[]
+  invitations        WorkspaceInvitation[]
+  auditLogs          AuditLog[]
+  subscription       WorkspaceSubscription?
+  usageSnapshots     WorkspaceUsage[]
 
   @@index([status])
 }
@@ -241,66 +249,113 @@ model Category {
 }
 
 model Product {
-  id          String        @id @default(cuid())
-  workspaceId String
-  categoryId  String?
-  name        String
-  slug        String
-  description String?
-  basePrice   Decimal       @db.Decimal(12, 2)
-  currency    String        @default("NGN")
-  status      CatalogStatus @default(DRAFT)
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  workspace   Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  category    Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
-  variants    ProductVariant[]
+  id             String                 @id @default(cuid())
+  workspaceId    String
+  categoryId     String?
+  type           ProductType            @default(PHYSICAL)
+  name           String
+  slug           String
+  description    String?
+  basePrice      Decimal                @db.Decimal(12, 2)
+  currency       String                 @default("NGN")
+  status         CatalogStatus          @default(DRAFT)
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+  workspace      Workspace              @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  category       Category?              @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  variants       ProductVariant[]
+  options        ProductOption[]
+  variantOptions ProductVariantOption[]
 
   @@unique([workspaceId, slug])
   @@unique([workspaceId, name])
+  @@unique([workspaceId, id])
   @@index([workspaceId, status])
   @@index([workspaceId, categoryId])
 }
 
 model ProductVariant {
-  id        String        @id @default(cuid())
-  workspaceId String
-  productId String
-  name      String
-  sku       String
-  price     Decimal       @db.Decimal(12, 2)
-  status    CatalogStatus @default(ACTIVE)
-  createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
-  workspace Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  product   Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
-  inventoryBalance InventoryBalance?
+  id                 String                 @id @default(cuid())
+  workspaceId        String
+  productId          String
+  name               String
+  sku                String
+  price              Decimal                @db.Decimal(12, 2)
+  status             CatalogStatus          @default(ACTIVE)
+  /// True marks the default variant; null marks non-default variants.
+  /// The compound unique index plus migration triggers enforce the product invariant.
+  isDefault          Boolean?
+  optionSignature    String?
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
+  workspace          Workspace              @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  product            Product                @relation(fields: [workspaceId, productId], references: [workspaceId, id], onDelete: Cascade)
+  optionValues       ProductVariantOption[]
+  inventoryBalance   InventoryBalance?
   inventoryMovements InventoryMovement[]
 
   @@unique([workspaceId, sku])
   @@unique([productId, name])
+  @@unique([productId, optionSignature])
+  @@unique([productId, isDefault])
+  @@unique([workspaceId, id])
+  @@unique([workspaceId, productId, id])
   @@index([workspaceId, status])
   @@index([productId, status])
 }
 
+model ProductOption {
+  id          String                 @id @default(cuid())
+  workspaceId String
+  productId   String
+  name        String
+  position    Int                    @default(0)
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+  workspace   Workspace              @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  product     Product                @relation(fields: [workspaceId, productId], references: [workspaceId, id], onDelete: Cascade)
+  values      ProductVariantOption[]
+
+  @@unique([productId, name])
+  @@unique([workspaceId, productId, id])
+  @@index([workspaceId, productId, position])
+}
+
+model ProductVariantOption {
+  id          String         @id @default(cuid())
+  workspaceId String
+  productId   String
+  variantId   String
+  optionId    String
+  value       String
+  createdAt   DateTime       @default(now())
+  workspace   Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  product     Product        @relation(fields: [workspaceId, productId], references: [workspaceId, id], onDelete: Cascade)
+  variant     ProductVariant @relation(fields: [workspaceId, productId, variantId], references: [workspaceId, productId, id], onDelete: Cascade)
+  option      ProductOption  @relation(fields: [workspaceId, productId, optionId], references: [workspaceId, productId, id], onDelete: Cascade)
+
+  @@unique([variantId, optionId])
+  @@index([workspaceId, productId])
+}
+
 model InventoryBalance {
-  id              String   @id @default(cuid())
-  workspaceId     String
-  variantId       String   @unique
-  quantity        Int      @default(0)
-  reservedQuantity Int     @default(0)
-  reorderPoint    Int      @default(0)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-  workspace       Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  variant         ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  id               String         @id @default(cuid())
+  workspaceId      String
+  variantId        String         @unique
+  quantity         Int            @default(0)
+  reservedQuantity Int            @default(0)
+  reorderPoint     Int            @default(0)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  workspace        Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  variant          ProductVariant @relation(fields: [workspaceId, variantId], references: [workspaceId, id], onDelete: Cascade)
 
   @@unique([workspaceId, variantId])
   @@index([workspaceId, quantity])
 }
 
 model InventoryMovement {
-  id             String                 @id @default(cuid())
+  id             String                @id @default(cuid())
   workspaceId    String
   variantId      String
   type           InventoryMovementType
@@ -309,9 +364,9 @@ model InventoryMovement {
   quantityAfter  Int
   reason         String?
   createdBy      String
-  createdAt      DateTime               @default(now())
-  workspace      Workspace              @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  variant        ProductVariant         @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  createdAt      DateTime              @default(now())
+  workspace      Workspace             @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  variant        ProductVariant        @relation(fields: [workspaceId, variantId], references: [workspaceId, id], onDelete: Cascade)
 
   @@index([workspaceId, variantId, createdAt])
   @@index([workspaceId, type])

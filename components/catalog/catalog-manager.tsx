@@ -1,19 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-
-type Category = { id: string; name: string; slug: string; status: string };
-type Variant = { id: string; name: string; sku: string; price: string; status: string };
-type Product = {
-  id: string;
-  name: string;
-  slug: string;
-  basePrice: string;
-  status: string;
-  category: Category | null;
-  variants: Variant[];
-};
-type CatalogData = { categories: Category[]; products: Product[] };
+import { ProductCard } from "@/components/catalog/product-card";
+import type {
+  CatalogData,
+  CatalogMutate,
+} from "@/components/catalog/catalog-types";
 
 export function CatalogManager({
   initial,
@@ -29,70 +21,52 @@ export function CatalogManager({
 
   async function refresh() {
     const response = await fetch("/api/catalog", { cache: "no-store" });
-    if (response.ok) setCatalog(await response.json());
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Catalog refresh failed.");
+    setCatalog(result as CatalogData);
   }
 
-  async function submitCategory(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    await mutate(event.currentTarget, "/api/catalog/categories");
-  }
-
-  async function submitProduct(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    await mutate(event.currentTarget, "/api/catalog/products");
-  }
-
-  async function mutate(form: HTMLFormElement, url: string) {
+  const mutate: CatalogMutate = async (url, method, body, successMessage) => {
     setPending(true);
     setError("");
     setNotice("");
     try {
-      const data = Object.fromEntries(new FormData(form));
       const response = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        method,
+        ...(body !== undefined
+          ? {
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(body),
+            }
+          : {}),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Request failed.");
-      form.reset();
       await refresh();
-      setNotice(url.includes("/categories")
-        ? "Category created successfully."
-        : "Product created successfully.");
+      setNotice(successMessage || "Catalog updated successfully.");
+      return true;
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Request failed.");
+      return false;
     } finally {
       setPending(false);
     }
-  }
+  };
 
-  async function addVariant(event: FormEvent<HTMLFormElement>, productId: string) {
+  async function submitForm(
+    event: FormEvent<HTMLFormElement>,
+    url: string,
+    successMessage: string,
+  ) {
     event.preventDefault();
-    await mutateVariant(event.currentTarget, productId);
-  }
-
-  async function mutateVariant(form: HTMLFormElement, productId: string) {
-    setPending(true);
-    setError("");
-    setNotice("");
-    try {
-      const data = Object.fromEntries(new FormData(form));
-      const response = await fetch(`/api/catalog/products/${productId}/variants`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Variant creation failed.");
-      form.reset();
-      await refresh();
-      setNotice("Variant created successfully.");
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Variant creation failed.");
-    } finally {
-      setPending(false);
-    }
+    const form = event.currentTarget;
+    const saved = await mutate(
+      url,
+      "POST",
+      Object.fromEntries(new FormData(form)),
+      successMessage,
+    );
+    if (saved) form.reset();
   }
 
   return (
@@ -105,7 +79,10 @@ export function CatalogManager({
       {notice ? <p className="catalog-success" role="status">{notice}</p> : null}
       {canManage ? (
         <div className="catalog-grid">
-          <form className="catalog-panel" onSubmit={submitCategory}>
+          <form
+            className="catalog-panel"
+            onSubmit={(event) => submitForm(event, "/api/catalog/categories", "Category created successfully.")}
+          >
             <h2>New category</h2>
             <label><span>Name</span><input name="name" required minLength={2} maxLength={120} /></label>
             <label><span>Slug <small>optional</small></span><input name="slug" /></label>
@@ -116,10 +93,21 @@ export function CatalogManager({
               </div>
             ) : null}
           </form>
-          <form className="catalog-panel" onSubmit={submitProduct}>
+          <form
+            className="catalog-panel"
+            onSubmit={(event) => submitForm(event, "/api/catalog/products", "Product created successfully.")}
+          >
             <h2>New product</h2>
             <label><span>Name</span><input name="name" required minLength={2} maxLength={120} /></label>
             <label><span>Base price (NGN)</span><input name="basePrice" required inputMode="decimal" placeholder="0.00" /></label>
+            <label>
+              <span>Product type</span>
+              <select name="type" defaultValue="PHYSICAL">
+                <option value="PHYSICAL">Physical</option>
+                <option value="DIGITAL">Digital</option>
+                <option value="SERVICE">Service</option>
+              </select>
+            </label>
             <label><span>Category</span><select name="categoryId" defaultValue=""><option value="">Uncategorized</option>{catalog.categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
             <button type="submit" disabled={pending}>Add product</button>
           </form>
@@ -138,23 +126,14 @@ export function CatalogManager({
               : "Ask a workspace administrator to add the first product."}</p>
           </div>
         ) : catalog.products.map((product) => (
-          <article className="catalog-product" key={product.id}>
-            <div className="catalog-product-head">
-              <div><span>{product.category?.name || "Uncategorized"}</span><h2>{product.name}</h2></div>
-              <strong>NGN {product.basePrice}</strong>
-            </div>
-            <div className="catalog-variants">
-              {product.variants.map((variant) => <span key={variant.id}>{variant.name} · {variant.sku} · NGN {variant.price}</span>)}
-              {canManage ? (
-                <form onSubmit={(event) => addVariant(event, product.id)}>
-                  <input name="name" required placeholder="Variant name" aria-label="Variant name" />
-                  <input name="sku" required placeholder="SKU" aria-label="SKU" />
-                  <input name="price" required inputMode="decimal" placeholder="Price" aria-label="Variant price" />
-                  <button type="submit" disabled={pending}>Add</button>
-                </form>
-              ) : null}
-            </div>
-          </article>
+          <ProductCard
+            key={product.id}
+            product={product}
+            categories={catalog.categories}
+            canManage={canManage}
+            mutate={mutate}
+            pending={pending}
+          />
         ))}
       </section>
     </div>

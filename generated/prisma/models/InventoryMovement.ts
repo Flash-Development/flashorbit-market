@@ -653,7 +653,6 @@ export type InventoryMovementCreateWithoutVariantInput = {
 
 export type InventoryMovementUncheckedCreateWithoutVariantInput = {
   id?: string
-  workspaceId: string
   type: $Enums.InventoryMovementType
   delta: number
   quantityBefore: number
@@ -739,7 +738,6 @@ export type InventoryMovementUncheckedUpdateManyWithoutWorkspaceInput = {
 
 export type InventoryMovementCreateManyVariantInput = {
   id?: string
-  workspaceId: string
   type: $Enums.InventoryMovementType
   delta: number
   quantityBefore: number
@@ -763,7 +761,6 @@ export type InventoryMovementUpdateWithoutVariantInput = {
 
 export type InventoryMovementUncheckedUpdateWithoutVariantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumInventoryMovementTypeFieldUpdateOperationsInput | $Enums.InventoryMovementType
   delta?: Prisma.IntFieldUpdateOperationsInput | number
   quantityBefore?: Prisma.IntFieldUpdateOperationsInput | number
@@ -775,7 +772,6 @@ export type InventoryMovementUncheckedUpdateWithoutVariantInput = {
 
 export type InventoryMovementUncheckedUpdateManyWithoutVariantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumInventoryMovementTypeFieldUpdateOperationsInput | $Enums.InventoryMovementType
   delta?: Prisma.IntFieldUpdateOperationsInput | number
   quantityBefore?: Prisma.IntFieldUpdateOperationsInput | number

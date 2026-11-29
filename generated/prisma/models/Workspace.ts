@@ -220,6 +220,8 @@ export type WorkspaceWhereInput = {
   categories?: Prisma.CategoryListRelationFilter
   products?: Prisma.ProductListRelationFilter
   variants?: Prisma.ProductVariantListRelationFilter
+  productOptions?: Prisma.ProductOptionListRelationFilter
+  variantOptions?: Prisma.ProductVariantOptionListRelationFilter
   inventoryBalances?: Prisma.InventoryBalanceListRelationFilter
   inventoryMovements?: Prisma.InventoryMovementListRelationFilter
   invitations?: Prisma.WorkspaceInvitationListRelationFilter
@@ -244,6 +246,8 @@ export type WorkspaceOrderByWithRelationInput = {
   categories?: Prisma.CategoryOrderByRelationAggregateInput
   products?: Prisma.ProductOrderByRelationAggregateInput
   variants?: Prisma.ProductVariantOrderByRelationAggregateInput
+  productOptions?: Prisma.ProductOptionOrderByRelationAggregateInput
+  variantOptions?: Prisma.ProductVariantOptionOrderByRelationAggregateInput
   inventoryBalances?: Prisma.InventoryBalanceOrderByRelationAggregateInput
   inventoryMovements?: Prisma.InventoryMovementOrderByRelationAggregateInput
   invitations?: Prisma.WorkspaceInvitationOrderByRelationAggregateInput
@@ -271,6 +275,8 @@ export type WorkspaceWhereUniqueInput = Prisma.AtLeast<{
   categories?: Prisma.CategoryListRelationFilter
   products?: Prisma.ProductListRelationFilter
   variants?: Prisma.ProductVariantListRelationFilter
+  productOptions?: Prisma.ProductOptionListRelationFilter
+  variantOptions?: Prisma.ProductVariantOptionListRelationFilter
   inventoryBalances?: Prisma.InventoryBalanceListRelationFilter
   inventoryMovements?: Prisma.InventoryMovementListRelationFilter
   invitations?: Prisma.WorkspaceInvitationListRelationFilter
@@ -325,6 +331,8 @@ export type WorkspaceCreateInput = {
   categories?: Prisma.CategoryCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
@@ -349,6 +357,8 @@ export type WorkspaceUncheckedCreateInput = {
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -373,6 +383,8 @@ export type WorkspaceUpdateInput = {
   categories?: Prisma.CategoryUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
@@ -397,6 +409,8 @@ export type WorkspaceUncheckedUpdateInput = {
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -633,6 +647,34 @@ export type WorkspaceUpdateOneRequiredWithoutVariantsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceUpdateToOneWithWhereWithoutVariantsInput, Prisma.WorkspaceUpdateWithoutVariantsInput>, Prisma.WorkspaceUncheckedUpdateWithoutVariantsInput>
 }
 
+export type WorkspaceCreateNestedOneWithoutProductOptionsInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutProductOptionsInput, Prisma.WorkspaceUncheckedCreateWithoutProductOptionsInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutProductOptionsInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+}
+
+export type WorkspaceUpdateOneRequiredWithoutProductOptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutProductOptionsInput, Prisma.WorkspaceUncheckedCreateWithoutProductOptionsInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutProductOptionsInput
+  upsert?: Prisma.WorkspaceUpsertWithoutProductOptionsInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceUpdateToOneWithWhereWithoutProductOptionsInput, Prisma.WorkspaceUpdateWithoutProductOptionsInput>, Prisma.WorkspaceUncheckedUpdateWithoutProductOptionsInput>
+}
+
+export type WorkspaceCreateNestedOneWithoutVariantOptionsInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutVariantOptionsInput, Prisma.WorkspaceUncheckedCreateWithoutVariantOptionsInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutVariantOptionsInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+}
+
+export type WorkspaceUpdateOneRequiredWithoutVariantOptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutVariantOptionsInput, Prisma.WorkspaceUncheckedCreateWithoutVariantOptionsInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutVariantOptionsInput
+  upsert?: Prisma.WorkspaceUpsertWithoutVariantOptionsInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceUpdateToOneWithWhereWithoutVariantOptionsInput, Prisma.WorkspaceUpdateWithoutVariantOptionsInput>, Prisma.WorkspaceUncheckedUpdateWithoutVariantOptionsInput>
+}
+
 export type WorkspaceCreateNestedOneWithoutInventoryBalancesInput = {
   create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutInventoryBalancesInput, Prisma.WorkspaceUncheckedCreateWithoutInventoryBalancesInput>
   connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutInventoryBalancesInput
@@ -676,6 +718,8 @@ export type WorkspaceCreateWithoutActiveUsersInput = {
   categories?: Prisma.CategoryCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
@@ -699,6 +743,8 @@ export type WorkspaceUncheckedCreateWithoutActiveUsersInput = {
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -738,6 +784,8 @@ export type WorkspaceUpdateWithoutActiveUsersInput = {
   categories?: Prisma.CategoryUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
@@ -761,6 +809,8 @@ export type WorkspaceUncheckedUpdateWithoutActiveUsersInput = {
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -784,6 +834,8 @@ export type WorkspaceCreateWithoutMembershipsInput = {
   categories?: Prisma.CategoryCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
@@ -807,6 +859,8 @@ export type WorkspaceUncheckedCreateWithoutMembershipsInput = {
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -846,6 +900,8 @@ export type WorkspaceUpdateWithoutMembershipsInput = {
   categories?: Prisma.CategoryUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
@@ -869,6 +925,8 @@ export type WorkspaceUncheckedUpdateWithoutMembershipsInput = {
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -893,6 +951,8 @@ export type WorkspaceCreateWithoutInvitationsInput = {
   categories?: Prisma.CategoryCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutWorkspaceInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceInput
@@ -916,6 +976,8 @@ export type WorkspaceUncheckedCreateWithoutInvitationsInput = {
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutWorkspaceInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -955,6 +1017,8 @@ export type WorkspaceUpdateWithoutInvitationsInput = {
   categories?: Prisma.CategoryUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutWorkspaceNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceNestedInput
@@ -978,6 +1042,8 @@ export type WorkspaceUncheckedUpdateWithoutInvitationsInput = {
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutWorkspaceNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -1001,6 +1067,8 @@ export type WorkspaceCreateWithoutAuditLogsInput = {
   categories?: Prisma.CategoryCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
@@ -1024,6 +1092,8 @@ export type WorkspaceUncheckedCreateWithoutAuditLogsInput = {
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -1063,6 +1133,8 @@ export type WorkspaceUpdateWithoutAuditLogsInput = {
   categories?: Prisma.CategoryUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
@@ -1086,6 +1158,8 @@ export type WorkspaceUncheckedUpdateWithoutAuditLogsInput = {
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -1109,6 +1183,8 @@ export type WorkspaceCreateWithoutSubscriptionInput = {
   categories?: Prisma.CategoryCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
@@ -1132,6 +1208,8 @@ export type WorkspaceUncheckedCreateWithoutSubscriptionInput = {
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -1171,6 +1249,8 @@ export type WorkspaceUpdateWithoutSubscriptionInput = {
   categories?: Prisma.CategoryUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
@@ -1194,6 +1274,8 @@ export type WorkspaceUncheckedUpdateWithoutSubscriptionInput = {
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -1217,6 +1299,8 @@ export type WorkspaceCreateWithoutUsageSnapshotsInput = {
   categories?: Prisma.CategoryCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
@@ -1240,6 +1324,8 @@ export type WorkspaceUncheckedCreateWithoutUsageSnapshotsInput = {
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -1279,6 +1365,8 @@ export type WorkspaceUpdateWithoutUsageSnapshotsInput = {
   categories?: Prisma.CategoryUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
@@ -1302,6 +1390,8 @@ export type WorkspaceUncheckedUpdateWithoutUsageSnapshotsInput = {
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -1324,6 +1414,8 @@ export type WorkspaceCreateWithoutStoresInput = {
   categories?: Prisma.CategoryCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
@@ -1347,6 +1439,8 @@ export type WorkspaceUncheckedCreateWithoutStoresInput = {
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -1386,6 +1480,8 @@ export type WorkspaceUpdateWithoutStoresInput = {
   categories?: Prisma.CategoryUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
@@ -1409,6 +1505,8 @@ export type WorkspaceUncheckedUpdateWithoutStoresInput = {
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -1432,6 +1530,8 @@ export type WorkspaceCreateWithoutCategoriesInput = {
   activeUsers?: Prisma.UserCreateNestedManyWithoutActiveWorkspaceInput
   products?: Prisma.ProductCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
@@ -1455,6 +1555,8 @@ export type WorkspaceUncheckedCreateWithoutCategoriesInput = {
   activeUsers?: Prisma.UserUncheckedCreateNestedManyWithoutActiveWorkspaceInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -1494,6 +1596,8 @@ export type WorkspaceUpdateWithoutCategoriesInput = {
   activeUsers?: Prisma.UserUpdateManyWithoutActiveWorkspaceNestedInput
   products?: Prisma.ProductUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
@@ -1517,6 +1621,8 @@ export type WorkspaceUncheckedUpdateWithoutCategoriesInput = {
   activeUsers?: Prisma.UserUncheckedUpdateManyWithoutActiveWorkspaceNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -1540,6 +1646,8 @@ export type WorkspaceCreateWithoutProductsInput = {
   activeUsers?: Prisma.UserCreateNestedManyWithoutActiveWorkspaceInput
   categories?: Prisma.CategoryCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
@@ -1563,6 +1671,8 @@ export type WorkspaceUncheckedCreateWithoutProductsInput = {
   activeUsers?: Prisma.UserUncheckedCreateNestedManyWithoutActiveWorkspaceInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -1602,6 +1712,8 @@ export type WorkspaceUpdateWithoutProductsInput = {
   activeUsers?: Prisma.UserUpdateManyWithoutActiveWorkspaceNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
@@ -1625,6 +1737,8 @@ export type WorkspaceUncheckedUpdateWithoutProductsInput = {
   activeUsers?: Prisma.UserUncheckedUpdateManyWithoutActiveWorkspaceNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -1648,6 +1762,8 @@ export type WorkspaceCreateWithoutVariantsInput = {
   activeUsers?: Prisma.UserCreateNestedManyWithoutActiveWorkspaceInput
   categories?: Prisma.CategoryCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
@@ -1671,6 +1787,8 @@ export type WorkspaceUncheckedCreateWithoutVariantsInput = {
   activeUsers?: Prisma.UserUncheckedCreateNestedManyWithoutActiveWorkspaceInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -1710,6 +1828,8 @@ export type WorkspaceUpdateWithoutVariantsInput = {
   activeUsers?: Prisma.UserUpdateManyWithoutActiveWorkspaceNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
@@ -1733,6 +1853,240 @@ export type WorkspaceUncheckedUpdateWithoutVariantsInput = {
   activeUsers?: Prisma.UserUncheckedUpdateManyWithoutActiveWorkspaceNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutWorkspaceNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutWorkspaceNestedInput
+  invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceNestedInput
+  subscription?: Prisma.WorkspaceSubscriptionUncheckedUpdateOneWithoutWorkspaceNestedInput
+  usageSnapshots?: Prisma.WorkspaceUsageUncheckedUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceCreateWithoutProductOptionsInput = {
+  id?: string
+  name: string
+  slug: string
+  country?: string
+  currency?: string
+  timezone?: string
+  status?: $Enums.WorkspaceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutWorkspaceInput
+  stores?: Prisma.StoreCreateNestedManyWithoutWorkspaceInput
+  activeUsers?: Prisma.UserCreateNestedManyWithoutActiveWorkspaceInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutWorkspaceInput
+  products?: Prisma.ProductCreateNestedManyWithoutWorkspaceInput
+  variants?: Prisma.ProductVariantCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionCreateNestedManyWithoutWorkspaceInput
+  inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutWorkspaceInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutWorkspaceInput
+  invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceInput
+  subscription?: Prisma.WorkspaceSubscriptionCreateNestedOneWithoutWorkspaceInput
+  usageSnapshots?: Prisma.WorkspaceUsageCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceUncheckedCreateWithoutProductOptionsInput = {
+  id?: string
+  name: string
+  slug: string
+  country?: string
+  currency?: string
+  timezone?: string
+  status?: $Enums.WorkspaceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutWorkspaceInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutWorkspaceInput
+  activeUsers?: Prisma.UserUncheckedCreateNestedManyWithoutActiveWorkspaceInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutWorkspaceInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutWorkspaceInput
+  variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutWorkspaceInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutWorkspaceInput
+  invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceInput
+  subscription?: Prisma.WorkspaceSubscriptionUncheckedCreateNestedOneWithoutWorkspaceInput
+  usageSnapshots?: Prisma.WorkspaceUsageUncheckedCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceCreateOrConnectWithoutProductOptionsInput = {
+  where: Prisma.WorkspaceWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutProductOptionsInput, Prisma.WorkspaceUncheckedCreateWithoutProductOptionsInput>
+}
+
+export type WorkspaceUpsertWithoutProductOptionsInput = {
+  update: Prisma.XOR<Prisma.WorkspaceUpdateWithoutProductOptionsInput, Prisma.WorkspaceUncheckedUpdateWithoutProductOptionsInput>
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutProductOptionsInput, Prisma.WorkspaceUncheckedCreateWithoutProductOptionsInput>
+  where?: Prisma.WorkspaceWhereInput
+}
+
+export type WorkspaceUpdateToOneWithWhereWithoutProductOptionsInput = {
+  where?: Prisma.WorkspaceWhereInput
+  data: Prisma.XOR<Prisma.WorkspaceUpdateWithoutProductOptionsInput, Prisma.WorkspaceUncheckedUpdateWithoutProductOptionsInput>
+}
+
+export type WorkspaceUpdateWithoutProductOptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkspaceStatusFieldUpdateOperationsInput | $Enums.WorkspaceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutWorkspaceNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutWorkspaceNestedInput
+  activeUsers?: Prisma.UserUpdateManyWithoutActiveWorkspaceNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutWorkspaceNestedInput
+  products?: Prisma.ProductUpdateManyWithoutWorkspaceNestedInput
+  variants?: Prisma.ProductVariantUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUpdateManyWithoutWorkspaceNestedInput
+  inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutWorkspaceNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutWorkspaceNestedInput
+  invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceNestedInput
+  subscription?: Prisma.WorkspaceSubscriptionUpdateOneWithoutWorkspaceNestedInput
+  usageSnapshots?: Prisma.WorkspaceUsageUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceUncheckedUpdateWithoutProductOptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkspaceStatusFieldUpdateOperationsInput | $Enums.WorkspaceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutWorkspaceNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutWorkspaceNestedInput
+  activeUsers?: Prisma.UserUncheckedUpdateManyWithoutActiveWorkspaceNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutWorkspaceNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutWorkspaceNestedInput
+  invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceNestedInput
+  subscription?: Prisma.WorkspaceSubscriptionUncheckedUpdateOneWithoutWorkspaceNestedInput
+  usageSnapshots?: Prisma.WorkspaceUsageUncheckedUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceCreateWithoutVariantOptionsInput = {
+  id?: string
+  name: string
+  slug: string
+  country?: string
+  currency?: string
+  timezone?: string
+  status?: $Enums.WorkspaceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutWorkspaceInput
+  stores?: Prisma.StoreCreateNestedManyWithoutWorkspaceInput
+  activeUsers?: Prisma.UserCreateNestedManyWithoutActiveWorkspaceInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutWorkspaceInput
+  products?: Prisma.ProductCreateNestedManyWithoutWorkspaceInput
+  variants?: Prisma.ProductVariantCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionCreateNestedManyWithoutWorkspaceInput
+  inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutWorkspaceInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutWorkspaceInput
+  invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceInput
+  subscription?: Prisma.WorkspaceSubscriptionCreateNestedOneWithoutWorkspaceInput
+  usageSnapshots?: Prisma.WorkspaceUsageCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceUncheckedCreateWithoutVariantOptionsInput = {
+  id?: string
+  name: string
+  slug: string
+  country?: string
+  currency?: string
+  timezone?: string
+  status?: $Enums.WorkspaceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutWorkspaceInput
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutWorkspaceInput
+  activeUsers?: Prisma.UserUncheckedCreateNestedManyWithoutActiveWorkspaceInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutWorkspaceInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutWorkspaceInput
+  variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutWorkspaceInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutWorkspaceInput
+  invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceInput
+  subscription?: Prisma.WorkspaceSubscriptionUncheckedCreateNestedOneWithoutWorkspaceInput
+  usageSnapshots?: Prisma.WorkspaceUsageUncheckedCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceCreateOrConnectWithoutVariantOptionsInput = {
+  where: Prisma.WorkspaceWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutVariantOptionsInput, Prisma.WorkspaceUncheckedCreateWithoutVariantOptionsInput>
+}
+
+export type WorkspaceUpsertWithoutVariantOptionsInput = {
+  update: Prisma.XOR<Prisma.WorkspaceUpdateWithoutVariantOptionsInput, Prisma.WorkspaceUncheckedUpdateWithoutVariantOptionsInput>
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutVariantOptionsInput, Prisma.WorkspaceUncheckedCreateWithoutVariantOptionsInput>
+  where?: Prisma.WorkspaceWhereInput
+}
+
+export type WorkspaceUpdateToOneWithWhereWithoutVariantOptionsInput = {
+  where?: Prisma.WorkspaceWhereInput
+  data: Prisma.XOR<Prisma.WorkspaceUpdateWithoutVariantOptionsInput, Prisma.WorkspaceUncheckedUpdateWithoutVariantOptionsInput>
+}
+
+export type WorkspaceUpdateWithoutVariantOptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkspaceStatusFieldUpdateOperationsInput | $Enums.WorkspaceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutWorkspaceNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutWorkspaceNestedInput
+  activeUsers?: Prisma.UserUpdateManyWithoutActiveWorkspaceNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutWorkspaceNestedInput
+  products?: Prisma.ProductUpdateManyWithoutWorkspaceNestedInput
+  variants?: Prisma.ProductVariantUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUpdateManyWithoutWorkspaceNestedInput
+  inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutWorkspaceNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutWorkspaceNestedInput
+  invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceNestedInput
+  subscription?: Prisma.WorkspaceSubscriptionUpdateOneWithoutWorkspaceNestedInput
+  usageSnapshots?: Prisma.WorkspaceUsageUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceUncheckedUpdateWithoutVariantOptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkspaceStatusFieldUpdateOperationsInput | $Enums.WorkspaceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutWorkspaceNestedInput
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutWorkspaceNestedInput
+  activeUsers?: Prisma.UserUncheckedUpdateManyWithoutActiveWorkspaceNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -1757,6 +2111,8 @@ export type WorkspaceCreateWithoutInventoryBalancesInput = {
   categories?: Prisma.CategoryCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceInput
@@ -1780,6 +2136,8 @@ export type WorkspaceUncheckedCreateWithoutInventoryBalancesInput = {
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -1819,6 +2177,8 @@ export type WorkspaceUpdateWithoutInventoryBalancesInput = {
   categories?: Prisma.CategoryUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceNestedInput
@@ -1842,6 +2202,8 @@ export type WorkspaceUncheckedUpdateWithoutInventoryBalancesInput = {
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -1865,6 +2227,8 @@ export type WorkspaceCreateWithoutInventoryMovementsInput = {
   categories?: Prisma.CategoryCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceInput
@@ -1888,6 +2252,8 @@ export type WorkspaceUncheckedCreateWithoutInventoryMovementsInput = {
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutWorkspaceInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutWorkspaceInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  productOptions?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedCreateNestedManyWithoutWorkspaceInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutWorkspaceInput
   invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -1927,6 +2293,8 @@ export type WorkspaceUpdateWithoutInventoryMovementsInput = {
   categories?: Prisma.CategoryUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceNestedInput
@@ -1950,6 +2318,8 @@ export type WorkspaceUncheckedUpdateWithoutInventoryMovementsInput = {
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutWorkspaceNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  productOptions?: Prisma.ProductOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  variantOptions?: Prisma.ProductVariantOptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutWorkspaceNestedInput
   invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -1969,6 +2339,8 @@ export type WorkspaceCountOutputType = {
   categories: number
   products: number
   variants: number
+  productOptions: number
+  variantOptions: number
   inventoryBalances: number
   inventoryMovements: number
   invitations: number
@@ -1983,6 +2355,8 @@ export type WorkspaceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   categories?: boolean | WorkspaceCountOutputTypeCountCategoriesArgs
   products?: boolean | WorkspaceCountOutputTypeCountProductsArgs
   variants?: boolean | WorkspaceCountOutputTypeCountVariantsArgs
+  productOptions?: boolean | WorkspaceCountOutputTypeCountProductOptionsArgs
+  variantOptions?: boolean | WorkspaceCountOutputTypeCountVariantOptionsArgs
   inventoryBalances?: boolean | WorkspaceCountOutputTypeCountInventoryBalancesArgs
   inventoryMovements?: boolean | WorkspaceCountOutputTypeCountInventoryMovementsArgs
   invitations?: boolean | WorkspaceCountOutputTypeCountInvitationsArgs
@@ -2045,6 +2419,20 @@ export type WorkspaceCountOutputTypeCountVariantsArgs<ExtArgs extends runtime.Ty
 /**
  * WorkspaceCountOutputType without action
  */
+export type WorkspaceCountOutputTypeCountProductOptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductOptionWhereInput
+}
+
+/**
+ * WorkspaceCountOutputType without action
+ */
+export type WorkspaceCountOutputTypeCountVariantOptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductVariantOptionWhereInput
+}
+
+/**
+ * WorkspaceCountOutputType without action
+ */
 export type WorkspaceCountOutputTypeCountInventoryBalancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.InventoryBalanceWhereInput
 }
@@ -2094,6 +2482,8 @@ export type WorkspaceSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   categories?: boolean | Prisma.Workspace$categoriesArgs<ExtArgs>
   products?: boolean | Prisma.Workspace$productsArgs<ExtArgs>
   variants?: boolean | Prisma.Workspace$variantsArgs<ExtArgs>
+  productOptions?: boolean | Prisma.Workspace$productOptionsArgs<ExtArgs>
+  variantOptions?: boolean | Prisma.Workspace$variantOptionsArgs<ExtArgs>
   inventoryBalances?: boolean | Prisma.Workspace$inventoryBalancesArgs<ExtArgs>
   inventoryMovements?: boolean | Prisma.Workspace$inventoryMovementsArgs<ExtArgs>
   invitations?: boolean | Prisma.Workspace$invitationsArgs<ExtArgs>
@@ -2147,6 +2537,8 @@ export type WorkspaceInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   categories?: boolean | Prisma.Workspace$categoriesArgs<ExtArgs>
   products?: boolean | Prisma.Workspace$productsArgs<ExtArgs>
   variants?: boolean | Prisma.Workspace$variantsArgs<ExtArgs>
+  productOptions?: boolean | Prisma.Workspace$productOptionsArgs<ExtArgs>
+  variantOptions?: boolean | Prisma.Workspace$variantOptionsArgs<ExtArgs>
   inventoryBalances?: boolean | Prisma.Workspace$inventoryBalancesArgs<ExtArgs>
   inventoryMovements?: boolean | Prisma.Workspace$inventoryMovementsArgs<ExtArgs>
   invitations?: boolean | Prisma.Workspace$invitationsArgs<ExtArgs>
@@ -2167,6 +2559,8 @@ export type $WorkspacePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     categories: Prisma.$CategoryPayload<ExtArgs>[]
     products: Prisma.$ProductPayload<ExtArgs>[]
     variants: Prisma.$ProductVariantPayload<ExtArgs>[]
+    productOptions: Prisma.$ProductOptionPayload<ExtArgs>[]
+    variantOptions: Prisma.$ProductVariantOptionPayload<ExtArgs>[]
     inventoryBalances: Prisma.$InventoryBalancePayload<ExtArgs>[]
     inventoryMovements: Prisma.$InventoryMovementPayload<ExtArgs>[]
     invitations: Prisma.$WorkspaceInvitationPayload<ExtArgs>[]
@@ -2584,6 +2978,8 @@ export interface Prisma__WorkspaceClient<T, Null = never, ExtArgs extends runtim
   categories<T extends Prisma.Workspace$categoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   products<T extends Prisma.Workspace$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   variants<T extends Prisma.Workspace$variantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$variantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductVariantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productOptions<T extends Prisma.Workspace$productOptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$productOptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  variantOptions<T extends Prisma.Workspace$variantOptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$variantOptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductVariantOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventoryBalances<T extends Prisma.Workspace$inventoryBalancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$inventoryBalancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventoryMovements<T extends Prisma.Workspace$inventoryMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$inventoryMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invitations<T extends Prisma.Workspace$invitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$invitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3162,6 +3558,54 @@ export type Workspace$variantsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.ProductVariantScalarFieldEnum | Prisma.ProductVariantScalarFieldEnum[]
+}
+
+/**
+ * Workspace.productOptions
+ */
+export type Workspace$productOptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductOption
+   */
+  select?: Prisma.ProductOptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductOption
+   */
+  omit?: Prisma.ProductOptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductOptionInclude<ExtArgs> | null
+  where?: Prisma.ProductOptionWhereInput
+  orderBy?: Prisma.ProductOptionOrderByWithRelationInput | Prisma.ProductOptionOrderByWithRelationInput[]
+  cursor?: Prisma.ProductOptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductOptionScalarFieldEnum | Prisma.ProductOptionScalarFieldEnum[]
+}
+
+/**
+ * Workspace.variantOptions
+ */
+export type Workspace$variantOptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductVariantOption
+   */
+  select?: Prisma.ProductVariantOptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductVariantOption
+   */
+  omit?: Prisma.ProductVariantOptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductVariantOptionInclude<ExtArgs> | null
+  where?: Prisma.ProductVariantOptionWhereInput
+  orderBy?: Prisma.ProductVariantOptionOrderByWithRelationInput | Prisma.ProductVariantOptionOrderByWithRelationInput[]
+  cursor?: Prisma.ProductVariantOptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductVariantOptionScalarFieldEnum | Prisma.ProductVariantOptionScalarFieldEnum[]
 }
 
 /**

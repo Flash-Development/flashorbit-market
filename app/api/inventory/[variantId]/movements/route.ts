@@ -19,12 +19,15 @@ export async function GET(
   }
   try {
     const { variantId } = await params;
-    const movements = await listInventoryMovements(
+    const cursor = new URL(request.url).searchParams.get("cursor") ?? undefined;
+    const page = await listInventoryMovements(
       context.userId,
       context.workspace.id,
       variantId,
+      undefined,
+      cursor,
     );
-    return NextResponse.json({ movements });
+    return NextResponse.json(page);
   } catch (error) {
     return inventoryError(error);
   }

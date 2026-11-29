@@ -27,11 +27,26 @@ export async function POST(
         { status: 400 },
       );
     }
+    let optionValues: Record<string, string> | undefined;
+    if (body.optionValues !== undefined) {
+      if (
+        typeof body.optionValues !== "object" ||
+        body.optionValues === null ||
+        Array.isArray(body.optionValues) ||
+        !Object.values(body.optionValues).every((value) => typeof value === "string")
+      ) {
+        return NextResponse.json(
+          { error: "Variant option values must be an object of strings." },
+          { status: 400 },
+        );
+      }
+      optionValues = body.optionValues as Record<string, string>;
+    }
     const variant = await createVariant(
       context.userId,
       context.workspace.id,
       productId,
-      { name: body.name, sku: body.sku, price: body.price },
+      { name: body.name, sku: body.sku, price: body.price, optionValues },
     );
     return NextResponse.json({
       ...variant,

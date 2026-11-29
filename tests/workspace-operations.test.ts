@@ -90,60 +90,65 @@ test("settings and member removal enforce workspace role boundaries and write au
     { name: "Settings Store", slug: `settings-${suffix}` },
     prisma,
   );
-  const activeProduct = await prisma.product.create({
-    data: {
-      workspaceId: workspace.id,
-      name: "Active Product",
-      slug: `active-product-${suffix}`,
-      basePrice: "100.00",
-      status: "ACTIVE",
-    },
-  });
-  const draftProduct = await prisma.product.create({
-    data: {
-      workspaceId: workspace.id,
-      name: "Draft Product",
-      slug: `draft-product-${suffix}`,
-      basePrice: "200.00",
-      status: "DRAFT",
-    },
-  });
-  const archivedProduct = await prisma.product.create({
-    data: {
-      workspaceId: workspace.id,
-      name: "Archived Product",
-      slug: `archived-product-${suffix}`,
-      basePrice: "300.00",
-      status: "ARCHIVED",
-    },
-  });
-  await prisma.productVariant.createMany({
-    data: [
-      {
+  await prisma.$transaction(async (tx) => {
+    const activeProduct = await tx.product.create({
+      data: {
         workspaceId: workspace.id,
-        productId: activeProduct.id,
-        name: "Active Variant",
-        sku: `active-${suffix}`,
-        price: "100.00",
+        name: "Active Product",
+        slug: `active-product-${suffix}`,
+        basePrice: "100.00",
         status: "ACTIVE",
       },
-      {
+    });
+    const draftProduct = await tx.product.create({
+      data: {
         workspaceId: workspace.id,
-        productId: draftProduct.id,
-        name: "Draft Variant",
-        sku: `draft-${suffix}`,
-        price: "200.00",
+        name: "Draft Product",
+        slug: `draft-product-${suffix}`,
+        basePrice: "200.00",
         status: "DRAFT",
       },
-      {
+    });
+    const archivedProduct = await tx.product.create({
+      data: {
         workspaceId: workspace.id,
-        productId: archivedProduct.id,
-        name: "Archived Variant",
-        sku: `archived-${suffix}`,
-        price: "300.00",
+        name: "Archived Product",
+        slug: `archived-product-${suffix}`,
+        basePrice: "300.00",
         status: "ARCHIVED",
       },
-    ],
+    });
+    await tx.productVariant.createMany({
+      data: [
+        {
+          workspaceId: workspace.id,
+          productId: activeProduct.id,
+          name: "Active Variant",
+          sku: `active-${suffix}`,
+          price: "100.00",
+          status: "ACTIVE",
+          isDefault: true,
+        },
+        {
+          workspaceId: workspace.id,
+          productId: draftProduct.id,
+          name: "Draft Variant",
+          sku: `draft-${suffix}`,
+          price: "200.00",
+          status: "DRAFT",
+          isDefault: true,
+        },
+        {
+          workspaceId: workspace.id,
+          productId: archivedProduct.id,
+          name: "Archived Variant",
+          sku: `archived-${suffix}`,
+          price: "300.00",
+          status: "ARCHIVED",
+          isDefault: true,
+        },
+      ],
+    });
   });
   await prisma.user.create({
     data: { id: staffId, email: `${staffId}@flash-orbit.test` },

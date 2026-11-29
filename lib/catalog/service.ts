@@ -1,55 +1,15 @@
 import "server-only";
 import { prisma } from "@/lib/db/prisma";
-import { roleCan, type Capability } from "@/lib/authz/permissions";
-import { normalizeCatalogSlug } from "@/lib/catalog/slugs";
+import { type ProductType } from "@/lib/catalog/types";
+import { CatalogConflictError, CatalogInputError } from "@/lib/catalog/errors";
 import {
-  CatalogAuthorizationError,
-  CatalogConflictError,
-  CatalogInputError,
-} from "@/lib/catalog/errors";
-
-type CatalogClient = typeof prisma;
-
-async function requireCatalogAccess(
-  userId: string,
-  workspaceId: string,
-  capability: Capability,
-  client: CatalogClient,
-) {
-  const membership = await client.membership.findFirst({
-    where: { userId, workspaceId, status: "ACTIVE" },
-  });
-  if (!membership || !roleCan(membership.role, capability)) {
-    throw new CatalogAuthorizationError();
-  }
-  const workspace = await client.workspace.findFirst({
-    where: { id: workspaceId, status: "ACTIVE" },
-  });
-  if (!workspace) throw new CatalogAuthorizationError();
-  return workspace;
-}
-
-function nameAndSlug(name: string, slug?: string) {
-  const cleanName = name.trim();
-  if (cleanName.length < 2 || cleanName.length > 120) {
-    throw new CatalogInputError("Name must be between 2 and 120 characters.");
-  }
-  const normalizedSlug = normalizeCatalogSlug(slug?.trim() || cleanName);
-  if (!normalizedSlug) throw new CatalogInputError("Enter a valid catalog slug.");
-  return { name: cleanName, slug: normalizedSlug };
-}
-
-function priceValue(value: string | number) {
-  const normalized = typeof value === "number" ? String(value) : value.trim();
-  if (!/^(?:0|[1-9]\d*)(?:\.\d{1,2})?$/.test(normalized)) {
-    throw new CatalogInputError("Enter a valid price with up to 2 decimals.");
-  }
-  const price = Number(normalized);
-  if (!Number.isFinite(price) || price < 0 || price > 9999999999.99) {
-    throw new CatalogInputError("Price is outside the supported range.");
-  }
-  return normalized;
-}
+  nameAndSlug,
+  priceValue,
+  requireCatalogAccess,
+  type CatalogClient,
+} from "@/lib/catalog/shared";
+export { createProductOption, deleteProductOption, updateProductOption } from "@/lib/catalog/options";
+export { createVariant, updateVariant } from "@/lib/catalog/variants";
 
 export async function listCatalog(
   userId: string,
@@ -64,7 +24,19 @@ export async function listCatalog(
     }),
     client.product.findMany({
       where: { workspaceId, status: { not: "ARCHIVED" } },
-      include: { category: true, variants: { orderBy: { name: "asc" } } },
+      include: {
+        category: true,
+        options: { orderBy: { position: "asc" } },
+        variants: {
+          orderBy: { name: "asc" },
+          include: {
+            optionValues: {
+              include: { option: true },
+              orderBy: { option: { position: "asc" } },
+            },
+          },
+        },
+      },
       orderBy: { name: "asc" },
     }),
   ]);
@@ -121,6 +93,7 @@ export async function createProduct(
     description?: string;
     basePrice: string | number;
     categoryId?: string;
+    type?: ProductType;
   },
   client: CatalogClient = prisma,
 ) {
@@ -138,15 +111,27 @@ export async function createProduct(
   }
   try {
     return await client.$transaction(async (tx) => {
+      const basePrice = priceValue(input.basePrice);
       const product = await tx.product.create({
         data: {
           workspaceId,
           categoryId: input.categoryId || null,
+          type: input.type ?? "PHYSICAL",
           name: value.name,
           slug: value.slug,
           description: description || null,
-          basePrice: priceValue(input.basePrice),
+          basePrice,
           currency: "NGN",
+        },
+      });
+      const defaultVariant = await tx.productVariant.create({
+        data: {
+          workspaceId,
+          productId: product.id,
+          name: "Default",
+          sku: `DEFAULT-${product.id.toUpperCase()}`,
+          price: basePrice,
+          isDefault: true,
         },
       });
       await tx.auditLog.create({
@@ -156,6 +141,7 @@ export async function createProduct(
           action: "catalog.product_created",
           targetType: "product",
           targetId: product.id,
+          metadata: { type: product.type, defaultVariantId: defaultVariant.id },
         },
       });
       return product;
@@ -163,56 +149,6 @@ export async function createProduct(
   } catch (error) {
     if (error instanceof Error && "code" in error && error.code === "P2002") {
       throw new CatalogConflictError("That product name or slug already exists.");
-    }
-    throw error;
-  }
-}
-
-export async function createVariant(
-  userId: string,
-  workspaceId: string,
-  productId: string,
-  input: { name: string; sku: string; price: string | number },
-  client: CatalogClient = prisma,
-) {
-  await requireCatalogAccess(userId, workspaceId, "catalog:manage", client);
-  const product = await client.product.findFirst({
-    where: { id: productId, workspaceId, status: { not: "ARCHIVED" } },
-  });
-  if (!product) throw new CatalogInputError("Product not found.");
-  const name = input.name.trim();
-  const sku = input.sku.trim().toUpperCase();
-  if (name.length < 1 || name.length > 120) {
-    throw new CatalogInputError("Variant name must be between 1 and 120 characters.");
-  }
-  if (!/^[A-Z0-9][A-Z0-9._-]{0,63}$/.test(sku)) {
-    throw new CatalogInputError("Enter a valid SKU.");
-  }
-  try {
-    return await client.$transaction(async (tx) => {
-      const variant = await tx.productVariant.create({
-        data: {
-          workspaceId,
-          productId,
-          name,
-          sku,
-          price: priceValue(input.price),
-        },
-      });
-      await tx.auditLog.create({
-        data: {
-          workspaceId,
-          actorUserId: userId,
-          action: "catalog.variant_created",
-          targetType: "product_variant",
-          targetId: variant.id,
-        },
-      });
-      return variant;
-    });
-  } catch (error) {
-    if (error instanceof Error && "code" in error && error.code === "P2002") {
-      throw new CatalogConflictError("That variant name or SKU already exists.");
     }
     throw error;
   }
@@ -276,6 +212,7 @@ export async function updateProduct(
     description?: string;
     basePrice?: string | number;
     categoryId?: string | null;
+    type?: ProductType;
     status?: "DRAFT" | "ACTIVE" | "ARCHIVED";
   },
   client: CatalogClient = prisma,
@@ -300,6 +237,35 @@ export async function updateProduct(
   }
   try {
     return await client.$transaction(async (tx) => {
+      if (input.type) {
+        await tx.$queryRaw`
+          SELECT "id" FROM "Product"
+          WHERE "id" = ${productId} AND "workspaceId" = ${workspaceId}
+          FOR UPDATE
+        `;
+        const current = await tx.product.findFirst({
+          where: { id: productId, workspaceId },
+        });
+        if (!current) throw new CatalogInputError("Product not found.");
+        if (input.type !== current.type) {
+          const variants = await tx.productVariant.findMany({
+            where: { productId, workspaceId },
+            select: { id: true },
+          });
+          const variantIds = variants.map(({ id }) => id);
+          if (variantIds.length > 0) {
+            const [balanceCount, movementCount] = await Promise.all([
+              tx.inventoryBalance.count({ where: { variantId: { in: variantIds } } }),
+              tx.inventoryMovement.count({ where: { variantId: { in: variantIds } } }),
+            ]);
+            if (balanceCount > 0 || movementCount > 0) {
+              throw new CatalogInputError(
+                "Product type cannot change after inventory activity has been recorded.",
+              );
+            }
+          }
+        }
+      }
       const product = await tx.product.update({
         where: { id: productId },
         data: {
@@ -307,6 +273,7 @@ export async function updateProduct(
           ...(input.description !== undefined ? { description: description || null } : {}),
           ...(input.basePrice !== undefined ? { basePrice: priceValue(input.basePrice) } : {}),
           ...(input.categoryId !== undefined ? { categoryId: input.categoryId } : {}),
+          ...(input.type ? { type: input.type } : {}),
           ...(input.status ? { status: input.status } : {}),
         },
       });
@@ -317,6 +284,7 @@ export async function updateProduct(
           action: "catalog.product_updated",
           targetType: "product",
           targetId: productId,
+          ...(input.type ? { metadata: { type: input.type } } : {}),
         },
       });
       return product;

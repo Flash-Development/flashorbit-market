@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { updateProduct } from "@/lib/catalog/service";
+import { isProductType } from "@/lib/catalog/types";
 import {
   catalogError,
   getCatalogContext,
@@ -17,6 +18,9 @@ export async function PATCH(
   try {
     const { productId } = await params;
     const body = await parseCatalogBody(request) as Record<string, unknown>;
+    if (body.type !== undefined && !isProductType(body.type)) {
+      return NextResponse.json({ error: "Choose a valid product type." }, { status: 400 });
+    }
     const product = await updateProduct(
       context.userId,
       context.workspace.id,
@@ -36,6 +40,7 @@ export async function PATCH(
         status: body.status === "DRAFT" || body.status === "ACTIVE" || body.status === "ARCHIVED"
           ? body.status
           : undefined,
+        type: isProductType(body.type) ? body.type : undefined,
       },
     );
     return NextResponse.json({

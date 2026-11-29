@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createProduct } from "@/lib/catalog/service";
+import { isProductType } from "@/lib/catalog/types";
 import {
   catalogError,
   getCatalogContext,
@@ -22,6 +23,9 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
+    if (body.type !== undefined && !isProductType(body.type)) {
+      return NextResponse.json({ error: "Choose a valid product type." }, { status: 400 });
+    }
     const product = await createProduct(
       context.userId,
       context.workspace.id,
@@ -31,6 +35,7 @@ export async function POST(request: Request) {
         description: typeof body.description === "string" ? body.description : undefined,
         basePrice: body.basePrice,
         categoryId: typeof body.categoryId === "string" ? body.categoryId : undefined,
+        type: isProductType(body.type) ? body.type : undefined,
       },
     );
     return NextResponse.json({

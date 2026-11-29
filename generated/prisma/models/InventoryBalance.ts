@@ -598,7 +598,6 @@ export type InventoryBalanceCreateWithoutVariantInput = {
 
 export type InventoryBalanceUncheckedCreateWithoutVariantInput = {
   id?: string
-  workspaceId: string
   quantity?: number
   reservedQuantity?: number
   reorderPoint?: number
@@ -634,7 +633,6 @@ export type InventoryBalanceUpdateWithoutVariantInput = {
 
 export type InventoryBalanceUncheckedUpdateWithoutVariantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   reorderPoint?: Prisma.IntFieldUpdateOperationsInput | number

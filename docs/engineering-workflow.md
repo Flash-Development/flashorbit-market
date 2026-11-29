@@ -100,5 +100,20 @@ Explicit developer approval is required before:
 - Deploying, publishing, or changing production resources.
 
 ## Current milestone
-Phase 1 is the public marketing landing page only. Future backend and seller-workspace
-features must remain out of scope until separately approved.
+Phase 3 — Commerce Core is approved for products, variants, inventory, and auditable
+stock movements. Phase 2B workspace operations is complete. Keep the approved scope to
+one stock pool per workspace and product types PHYSICAL, DIGITAL, and SERVICE. Orders,
+fulfillment, payment processing, accounting, billing, digital file delivery, and
+inventory locations/transfers remain out of scope until separately approved.
+Inventory visibility uses on-hand quantity: zero is out of stock, a positive quantity
+at or below the reorder point is low stock, and all greater quantities are healthy.
+Movement history is workspace- and variant-scoped, shown on demand, and paginated
+with a stable 50-entry cursor page.
+Every product receives one default variant, including legacy products through
+backfill. Only PHYSICAL products participate in inventory. Product option axes and
+variant values are constrained to their owning workspace and product. Active variants
+must have complete, unique option combinations after setup; first-option assignment is
+transactional, and SKU and price remain variant-specific.
+Phase 3, Slice 4.0 reporting scope is documented in
+[Slice 4 Analytics and Reporting Specification](./slice-4-analytics-reporting-specification.md).
+It is read-only and must not be implemented until Slice 4.1 is separately approved.

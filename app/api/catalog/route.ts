@@ -16,9 +16,11 @@ export async function GET(request: Request) {
       products: catalog.products.map((product) => ({
         ...product,
         basePrice: product.basePrice.toString(),
+        options: product.options,
         variants: product.variants.map((variant) => ({
           ...variant,
           price: variant.price.toString(),
+          optionValues: variant.optionValues,
         })),
       })),
     });
